@@ -516,7 +516,12 @@ function scrollToBizCalendar() {
   // info タブに移った後、営業カレンダーまで追加スクロール
   setTimeout(() => {
     const el = document.getElementById('biz-calendar');
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (!el) return;
+    // 上部の sticky タブナビの高さぶんオフセットを引く
+    const tabNav = document.querySelector('.tab-nav');
+    const offset = (tabNav ? tabNav.getBoundingClientRect().height : 0) + 16;
+    const top = el.getBoundingClientRect().top + window.pageYOffset - offset;
+    window.scrollTo({ top, behavior: 'smooth' });
   }, 500);
 }
 window.scrollToBizCalendar = scrollToBizCalendar;
