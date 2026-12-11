@@ -685,6 +685,11 @@ img { display: block; max-width: 100%; height: auto; }
   padding-top: 18px;
   border-top: 1px dashed var(--border-light);
 }
+.info-cta-standalone {
+  margin-top: 18px;
+  padding-top: 0;
+  border-top: none;
+}
 .map-wrap {
   margin-top: 18px;
   border-radius: 14px;
@@ -695,7 +700,7 @@ img { display: block; max-width: 100%; height: auto; }
 
 /* ── 営業カレンダー ── */
 .biz-calendar {
-  margin-top: 22px;
+  margin-top: 0;
   padding: 18px 14px 16px;
   background: #fff;
   border-radius: 14px;

@@ -256,6 +256,31 @@
 <section class="page" id="page-info">
   <div class="info-inner">
     <h3 class="section-title">アクセス・店舗情報</h3>
+
+    <!-- 営業カレンダー -->
+    <div class="biz-calendar" id="biz-calendar">
+      <div class="biz-cal-header">
+        <button class="biz-cal-nav" id="biz-cal-prev" aria-label="前の月">‹</button>
+        <h4 class="biz-cal-title" id="biz-cal-title">読み込み中...</h4>
+        <button class="biz-cal-nav" id="biz-cal-next" aria-label="次の月">›</button>
+      </div>
+      <div class="biz-cal-dow-row">
+        <span class="sun">日</span><span>月</span><span>火</span><span>水</span><span>木</span><span>金</span><span class="sat">土</span>
+      </div>
+      <div class="biz-cal-grid" id="biz-cal-grid"></div>
+      <div class="biz-cal-legend">
+        <span class="legend-item"><span class="dot dot-closed"></span>定休・休業</span>
+        <span class="legend-item"><span class="dot dot-special"></span>特別営業</span>
+      </div>
+      <div class="biz-cal-special-list" id="biz-cal-special-list"></div>
+    </div>
+
+    <div class="info-cta info-cta-standalone">
+      <a href="https://sawatdee-reservation.pages.dev/" class="btn btn-primary" target="_blank" rel="noopener">
+        📅 ご予約はこちら
+      </a>
+    </div>
+
     <div class="info-card-compact">
       <p class="open-now" id="open-now"></p>
       <dl class="info-list">
@@ -276,29 +301,6 @@
           </ul>
         </dd>
       </dl>
-      <div class="info-cta">
-        <a href="https://sawatdee-reservation.pages.dev/" class="btn btn-primary" target="_blank" rel="noopener">
-          📅 ご予約はこちら
-        </a>
-      </div>
-    </div>
-
-    <!-- 営業カレンダー -->
-    <div class="biz-calendar" id="biz-calendar">
-      <div class="biz-cal-header">
-        <button class="biz-cal-nav" id="biz-cal-prev" aria-label="前の月">‹</button>
-        <h4 class="biz-cal-title" id="biz-cal-title">読み込み中...</h4>
-        <button class="biz-cal-nav" id="biz-cal-next" aria-label="次の月">›</button>
-      </div>
-      <div class="biz-cal-dow-row">
-        <span class="sun">日</span><span>月</span><span>火</span><span>水</span><span>木</span><span>金</span><span class="sat">土</span>
-      </div>
-      <div class="biz-cal-grid" id="biz-cal-grid"></div>
-      <div class="biz-cal-legend">
-        <span class="legend-item"><span class="dot dot-closed"></span>定休・休業</span>
-        <span class="legend-item"><span class="dot dot-special"></span>特別営業</span>
-      </div>
-      <div class="biz-cal-special-list" id="biz-cal-special-list"></div>
     </div>
 
     <div class="map-wrap">
