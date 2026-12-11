@@ -280,6 +280,7 @@ img { display: block; max-width: 100%; height: auto; }
 
 /* ── 店舗情報（コンパクト） ── */
 .info-inner { max-width: 560px; margin: 0 auto; padding: 56px 16px 72px; }
+.info-inner .section-title { margin-bottom: 16px; }
 .info-card-compact {
   background: var(--card-bg);
   border: 1px solid var(--border-light);
@@ -948,6 +949,7 @@ img { display: block; max-width: 100%; height: auto; }
   .interior-item p { font-size: 13.5px; }
 
   .info-inner { max-width: 680px; padding: 88px 24px 96px; }
+  .info-inner .section-title { margin-bottom: 20px; }
   .info-card-compact { padding: 32px 36px; }
   .info-list { grid-template-columns: 110px 1fr; row-gap: 18px; }
   .info-list dt { font-size: 14px; }

@@ -28,6 +28,9 @@ function switchTab(name) {
   setActiveTab(name);
   if (name === 'home') {
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  } else if (name === 'info') {
+    // info タブは営業カレンダー + 予約CTA を画面に収める特別スクロール
+    scrollToBizCalendar(true);
   } else {
     target.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
@@ -511,11 +514,13 @@ let _bizCalSettings = null;
 
 function _pad2(n) { return (n < 10 ? '0' : '') + n; }
 
-function scrollToBizCalendar() {
-  // タブ状態だけ切り替え(スクロールは自前で制御)
-  _suppressObserver = true;
-  setActiveTab('info');
-  setTimeout(() => { _suppressObserver = false; }, 700);
+function scrollToBizCalendar(fromSwitchTab) {
+  if (!fromSwitchTab) {
+    // タブ状態だけ切り替え(スクロールは自前で制御)
+    _suppressObserver = true;
+    setActiveTab('info');
+    setTimeout(() => { _suppressObserver = false; }, 700);
+  }
   // タイトルと「ご予約はこちら」ボタンの両方が画面内に収まるようにスクロール
   const page = document.getElementById('page-info');
   const biz = document.getElementById('biz-calendar');
