@@ -693,6 +693,146 @@ img { display: block; max-width: 100%; height: auto; }
 }
 .map-wrap iframe { display: block; width: 100%; }
 
+/* ── 営業カレンダー ── */
+.biz-calendar {
+  margin-top: 22px;
+  padding: 18px 14px 16px;
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  font-feature-settings: "tnum";
+}
+.biz-cal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  gap: 8px;
+}
+.biz-cal-title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--thai-red-dark);
+}
+.biz-cal-nav {
+  background: transparent;
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  width: 34px;
+  height: 34px;
+  font-size: 20px;
+  cursor: pointer;
+  color: var(--thai-red-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  line-height: 1;
+}
+.biz-cal-nav:hover { background: var(--bg-tint); }
+.biz-cal-dow-row {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  margin-bottom: 4px;
+  font-size: 11px;
+  color: var(--text-muted);
+  text-align: center;
+  font-weight: 600;
+}
+.biz-cal-dow-row .sun { color: #d64545; }
+.biz-cal-dow-row .sat { color: #2b6ab8; }
+.biz-cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+.biz-cal-cell {
+  aspect-ratio: 1 / 1;
+  border-radius: 7px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  background: #f6f6ef;
+  color: var(--text);
+  position: relative;
+}
+.biz-cal-cell.empty { background: transparent; }
+.biz-cal-cell.open { background: #e8f3e5; }
+.biz-cal-cell.closed { background: #eee; color: #888; }
+.biz-cal-cell.special { background: #fff1c9; }
+.biz-cal-cell.today {
+  outline: 2px solid var(--thai-red);
+  outline-offset: -2px;
+  font-weight: 700;
+}
+.biz-cal-cell.past { opacity: 0.55; }
+.biz-cal-cell.sun .biz-cal-day { color: #d64545; }
+.biz-cal-cell.sat .biz-cal-day { color: #2b6ab8; }
+.biz-cal-cell.closed .biz-cal-day { color: #888; }
+.biz-cal-day { line-height: 1.1; }
+.biz-cal-mark {
+  font-size: 10px;
+  margin-top: 2px;
+  color: #888;
+  font-weight: 600;
+}
+.biz-cal-mark.mark-special { color: #9c6b00; }
+.biz-cal-legend {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  margin-top: 12px;
+  font-size: 11.5px;
+  color: var(--text-muted);
+  flex-wrap: wrap;
+}
+.biz-cal-legend .legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.biz-cal-legend .dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+.biz-cal-legend .dot-closed { background: #ddd; }
+.biz-cal-legend .dot-special { background: #fff1c9; border: 1px solid #e4c669; }
+.biz-cal-special-list { margin-top: 10px; }
+.biz-cal-special-title {
+  margin: 0 0 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--thai-red-dark);
+}
+.biz-cal-special-items {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+}
+.biz-cal-special-items li {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 0;
+  border-bottom: 1px dashed var(--border-light);
+}
+.biz-cal-special-items li:last-child { border-bottom: 0; }
+.biz-cal-special-items .date { font-weight: 600; color: #9c6b00; }
+.biz-cal-special-items .hours { color: var(--text-muted); }
+
+@media (min-width: 720px) {
+  .biz-calendar { padding: 22px 20px 20px; }
+  .biz-cal-title { font-size: 18px; }
+  .biz-cal-cell { font-size: 14px; }
+  .biz-cal-dow-row { font-size: 12px; }
+}
+
 /* ── フッター ── */
 .site-footer {
   background: var(--thai-red-dark);

@@ -504,3 +504,143 @@ function escapeHtml(s) {
 function escapeAttr(s) {
   return String(s).replace(/"/g, '&quot;');
 }
+
+// ===== 営業カレンダー =====
+let _bizCalYear, _bizCalMonth;  // 1-12
+let _bizCalSettings = null;
+
+function _pad2(n) { return (n < 10 ? '0' : '') + n; }
+
+function scrollToBizCalendar() {
+  switchTab('info');
+  // info タブに移った後、営業カレンダーまで追加スクロール
+  setTimeout(() => {
+    const el = document.getElementById('biz-calendar');
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 500);
+}
+window.scrollToBizCalendar = scrollToBizCalendar;
+
+async function loadBizCalendar() {
+  try {
+    const res = await fetch(FIREBASE_DB_URL + '/tenants/sawatdee-bros/reservation_settings.json');
+    _bizCalSettings = await res.json() || {};
+  } catch (e) {
+    _bizCalSettings = {};
+  }
+  const now = new Date();
+  _bizCalYear = now.getFullYear();
+  _bizCalMonth = now.getMonth() + 1;
+  renderBizCalendar();
+  const prevBtn = document.getElementById('biz-cal-prev');
+  const nextBtn = document.getElementById('biz-cal-next');
+  if (prevBtn) prevBtn.addEventListener('click', () => {
+    _bizCalMonth--;
+    if (_bizCalMonth < 1) { _bizCalMonth = 12; _bizCalYear--; }
+    renderBizCalendar();
+  });
+  if (nextBtn) nextBtn.addEventListener('click', () => {
+    _bizCalMonth++;
+    if (_bizCalMonth > 12) { _bizCalMonth = 1; _bizCalYear++; }
+    renderBizCalendar();
+  });
+}
+
+function _bizCalStatusForDate(dateStr, dow) {
+  const S = _bizCalSettings || {};
+  // 1. 特別営業日が最優先
+  const special = S.special_open_dates && S.special_open_dates[dateStr];
+  if (Array.isArray(special) && special.length > 0) {
+    return { status: 'special', hours: special };
+  }
+  // 2. 単発休業日
+  if (Array.isArray(S.closed_dates) && S.closed_dates.indexOf(dateStr) !== -1) {
+    return { status: 'closed', hours: [] };
+  }
+  // 3. 定休曜日
+  if (Array.isArray(S.closed_dows) && S.closed_dows.indexOf(dow) !== -1) {
+    return { status: 'closed', hours: [] };
+  }
+  // 4. 通常営業（時間帯あり）
+  const ranges = (S.business_hours_by_dow || {})[String(dow)] || [];
+  if (ranges.length === 0) return { status: 'closed', hours: [] };
+  return { status: 'open', hours: ranges };
+}
+
+function _formatHoursShort(hours) {
+  if (!Array.isArray(hours) || hours.length === 0) return '';
+  return hours.map(r => {
+    let end = r.end;
+    // 日付またぎ: end <= start は翌日表記
+    if (end <= r.start) end = '翌' + end;
+    return r.start + '-' + end;
+  }).join(', ');
+}
+
+function renderBizCalendar() {
+  const titleEl = document.getElementById('biz-cal-title');
+  const gridEl = document.getElementById('biz-cal-grid');
+  const listEl = document.getElementById('biz-cal-special-list');
+  if (!titleEl || !gridEl) return;
+  titleEl.textContent = _bizCalYear + '年' + _bizCalMonth + '月';
+
+  const firstDow = new Date(_bizCalYear, _bizCalMonth - 1, 1).getDay();
+  const daysInMonth = new Date(_bizCalYear, _bizCalMonth, 0).getDate();
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+
+  gridEl.innerHTML = '';
+  for (let i = 0; i < firstDow; i++) {
+    const empty = document.createElement('div');
+    empty.className = 'biz-cal-cell empty';
+    gridEl.appendChild(empty);
+  }
+  const specialRows = [];
+  for (let d = 1; d <= daysInMonth; d++) {
+    const dateStr = _bizCalYear + '-' + _pad2(_bizCalMonth) + '-' + _pad2(d);
+    const date = new Date(_bizCalYear, _bizCalMonth - 1, d);
+    const dow = date.getDay();
+    const info = _bizCalStatusForDate(dateStr, dow);
+    const isToday = date.getTime() === today.getTime();
+    const isPast = date < today;
+
+    const cell = document.createElement('div');
+    const classes = ['biz-cal-cell', info.status];
+    if (isToday) classes.push('today');
+    if (isPast) classes.push('past');
+    if (dow === 0) classes.push('sun');
+    if (dow === 6) classes.push('sat');
+    cell.className = classes.join(' ');
+    cell.innerHTML = '<div class="biz-cal-day">' + d + '</div>' +
+      (info.status === 'closed' ? '<div class="biz-cal-mark">休</div>' :
+       info.status === 'special' ? '<div class="biz-cal-mark mark-special">特</div>' : '');
+    if (info.status === 'open' || info.status === 'special') {
+      cell.title = _formatHoursShort(info.hours);
+    }
+    gridEl.appendChild(cell);
+
+    if (info.status === 'special') {
+      specialRows.push({ date: dateStr, day: d, dow: dow, hours: info.hours });
+    }
+  }
+
+  // 特別営業日リスト
+  if (listEl) {
+    if (specialRows.length === 0) {
+      listEl.innerHTML = '';
+    } else {
+      const DOW_LABEL = ['日','月','火','水','木','金','土'];
+      let html = '<h5 class="biz-cal-special-title">今月の特別営業日</h5><ul class="biz-cal-special-items">';
+      specialRows.forEach(r => {
+        html += '<li><span class="date">' + _bizCalMonth + '/' + r.day + '(' + DOW_LABEL[r.dow] + ')</span>' +
+                '<span class="hours">' + escapeHtml(_formatHoursShort(r.hours)) + '</span></li>';
+      });
+      html += '</ul>';
+      listEl.innerHTML = html;
+    }
+  }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  loadBizCalendar();
+});

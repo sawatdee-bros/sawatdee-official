@@ -51,6 +51,9 @@
         <button class="btn btn-ghost" onclick="switchTab('menu')">
           🍽 メニューを見る
         </button>
+        <button class="btn btn-ghost" onclick="scrollToBizCalendar()">
+          📆 営業カレンダー
+        </button>
       </div>
     </div>
     <div class="hero-scroll-hint">SCROLL ↓</div>
@@ -279,6 +282,25 @@
         </a>
       </div>
     </div>
+
+    <!-- 営業カレンダー -->
+    <div class="biz-calendar" id="biz-calendar">
+      <div class="biz-cal-header">
+        <button class="biz-cal-nav" id="biz-cal-prev" aria-label="前の月">‹</button>
+        <h4 class="biz-cal-title" id="biz-cal-title">読み込み中...</h4>
+        <button class="biz-cal-nav" id="biz-cal-next" aria-label="次の月">›</button>
+      </div>
+      <div class="biz-cal-dow-row">
+        <span class="sun">日</span><span>月</span><span>火</span><span>水</span><span>木</span><span>金</span><span class="sat">土</span>
+      </div>
+      <div class="biz-cal-grid" id="biz-cal-grid"></div>
+      <div class="biz-cal-legend">
+        <span class="legend-item"><span class="dot dot-closed"></span>定休・休業</span>
+        <span class="legend-item"><span class="dot dot-special"></span>特別営業</span>
+      </div>
+      <div class="biz-cal-special-list" id="biz-cal-special-list"></div>
+    </div>
+
     <div class="map-wrap">
       <iframe id="store-map-iframe" src="https://maps.google.com/maps?q=%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C%E5%B7%9D%E5%B4%8E%E5%B8%82%E4%B8%AD%E5%8E%9F%E5%8C%BA%E4%B8%8A%E5%B0%8F%E7%94%B0%E4%B8%AD5-3-10&output=embed"
         width="100%" height="320" style="border:0;" allowfullscreen="" loading="lazy"
