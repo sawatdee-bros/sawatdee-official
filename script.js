@@ -516,13 +516,23 @@ function scrollToBizCalendar() {
   _suppressObserver = true;
   setActiveTab('info');
   setTimeout(() => { _suppressObserver = false; }, 700);
-  // 「営業カレンダー・アクセス」のタイトルが sticky タブの直下に来る位置へ
+  // タイトルと「ご予約はこちら」ボタンの両方が画面内に収まるようにスクロール
   const page = document.getElementById('page-info');
+  const biz = document.getElementById('biz-calendar');
   if (!page) return;
   const tabNav = document.querySelector('.tab-nav');
-  const offset = (tabNav ? tabNav.getBoundingClientRect().height : 0) + 8;
-  const top = page.getBoundingClientRect().top + window.pageYOffset - offset;
-  window.scrollTo({ top, behavior: 'smooth' });
+  const navH = tabNav ? tabNav.getBoundingClientRect().height : 0;
+  // 上限: タイトルが sticky タブ直下に来る位置
+  const titleTop = page.getBoundingClientRect().top + window.pageYOffset - navH - 8;
+  // 下限: biz-calendar の下端 (= 予約CTA の下) が画面下に収まる位置
+  let target = titleTop;
+  if (biz) {
+    const bizBottom = biz.getBoundingClientRect().bottom + window.pageYOffset;
+    const minForCta = bizBottom + 16 - window.innerHeight;
+    // CTA を画面内に収めるにはもっと下げる必要がある場合は下げる
+    if (minForCta > target) target = minForCta;
+  }
+  window.scrollTo({ top: target, behavior: 'smooth' });
 }
 window.scrollToBizCalendar = scrollToBizCalendar;
 
