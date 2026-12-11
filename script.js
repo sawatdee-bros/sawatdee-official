@@ -512,17 +512,17 @@ let _bizCalSettings = null;
 function _pad2(n) { return (n < 10 ? '0' : '') + n; }
 
 function scrollToBizCalendar() {
-  switchTab('info');
-  // info タブに移った後、営業カレンダーまで追加スクロール
-  setTimeout(() => {
-    const el = document.getElementById('biz-calendar');
-    if (!el) return;
-    // 上部の sticky タブナビの高さぶんオフセットを引く
-    const tabNav = document.querySelector('.tab-nav');
-    const offset = (tabNav ? tabNav.getBoundingClientRect().height : 0) + 16;
-    const top = el.getBoundingClientRect().top + window.pageYOffset - offset;
-    window.scrollTo({ top, behavior: 'smooth' });
-  }, 500);
+  // タブ状態だけ切り替え(スクロールは自前で制御)
+  _suppressObserver = true;
+  setActiveTab('info');
+  setTimeout(() => { _suppressObserver = false; }, 700);
+  // 「営業カレンダー・アクセス」のタイトルが sticky タブの直下に来る位置へ
+  const page = document.getElementById('page-info');
+  if (!page) return;
+  const tabNav = document.querySelector('.tab-nav');
+  const offset = (tabNav ? tabNav.getBoundingClientRect().height : 0) + 8;
+  const top = page.getBoundingClientRect().top + window.pageYOffset - offset;
+  window.scrollTo({ top, behavior: 'smooth' });
 }
 window.scrollToBizCalendar = scrollToBizCalendar;
 
