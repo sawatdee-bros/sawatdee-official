@@ -83,17 +83,16 @@ document.addEventListener('DOMContentLoaded', () => {
     if (el) observer.observe(el);
   });
 
-  // menu セクションが画面に近づいたら preload
-  const menuPreload = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (e.isIntersecting && !window._menuLoaded) {
-        loadMenu();
-        window._menuLoaded = true;
-      }
-    });
-  }, { rootMargin: '200px 0px' });
-  const menuSec = document.getElementById('page-menu');
-  if (menuSec) menuPreload.observe(menuSec);
+  // menu を初回ロード直後に preload (遅延 lazy-load を避け、営業カレンダーへのスクロール等の着地位置を安定化)
+  // 以前は IntersectionObserver で menu セクションが近づいた時にロードしていたが、
+  // それだと scrollTo 中に menu が後からロードされてレイアウトが変わり、
+  // 計算した着地位置が menu セクション内にずれる bug があった
+  setTimeout(() => {
+    if (!window._menuLoaded) {
+      window._menuLoaded = true;
+      loadMenu();
+    }
+  }, 200);
 });
 
 // ===== 営業時間判定 (深夜営業対応・JST) =====
@@ -514,11 +513,18 @@ let _bizCalSettings = null;
 
 function _pad2(n) { return (n < 10 ? '0' : '') + n; }
 
-function scrollToBizCalendar(fromSwitchTab) {
+async function scrollToBizCalendar(fromSwitchTab) {
   if (!fromSwitchTab) {
     // タブ状態だけ切り替え(スクロールは自前で制御)
     _suppressObserver = true;
     setActiveTab('info');
+  }
+  // menu が未ロードだと、途中でロードされてレイアウトがズレるので先に待つ
+  if (!window._menuLoaded) {
+    window._menuLoaded = true;
+    try { await loadMenu(); } catch (e) {}
+  }
+  if (!fromSwitchTab) {
     setTimeout(() => { _suppressObserver = false; }, 700);
   }
   // タイトルと「ご予約はこちら」ボタンの両方が画面内に収まるようにスクロール
