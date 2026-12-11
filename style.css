@@ -685,10 +685,11 @@ img { display: block; max-width: 100%; height: auto; }
   padding-top: 18px;
   border-top: 1px dashed var(--border-light);
 }
-.info-cta-standalone {
-  margin-top: 18px;
-  padding-top: 0;
-  border-top: none;
+.biz-cal-cta {
+  text-align: center;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--border-light);
 }
 .map-wrap {
   margin-top: 18px;
